@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Painel - Visual Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10;
+    --panel:#0f1316;
+    --muted:#bfc9cf;
+    --accent:#e33b3b;
+    --accent-dark:#b82b2b;
+    --accent-blue:#2196F3;
+    --card:#0d1113;
+    --soft:#16181a;
+    --glass: rgba(255,255,255,0.02);
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:var(--muted)}
+  body{margin:0;background:linear-gradient(180deg,#050607 0%, #0b0d10 100%);display:flex;align-items:center;justify-content:center;height:100vh}
+  
+  /* Login Screen Styles */
+  .login-container{width:350px;background:linear-gradient(180deg,var(--panel),#0b0d10);border-radius:12px;padding:32px;box-shadow:0 8px 30px rgba(2,6,8,0.7);text-align:center}
+  .login-logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:28px;margin:0 auto 24px;box-shadow:0 6px 18px rgba(227,59,59,0.18)}
+  .login-title{font-size:24px;font-weight:700;color:#fff;margin-bottom:8px}
+  .login-subtitle{font-size:14px;color:#9aa6ad;margin-bottom:32px}
+  .login-form{display:flex;flex-direction:column;gap:20px}
+  .input-group{text-align:left}
+  .input-label{font-size:13px;color:var(--muted);margin-bottom:8px;display:block}
+  .login-input{width:100%;padding:14px 16px;background:var(--soft);border:1px solid rgba(255,255,255,0.06);border-radius:8px;color:#fff;font-size:14px;outline:none;transition:all 0.2s}
+  .login-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,59,59,0.1)}
+  .login-input::placeholder{color:#6b7280}
+  .login-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;border-radius:8px;color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 12px rgba(227,59,59,0.2)}
+  .login-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(227,59,59,0.3)}
+  .login-btn:active{transform:translateY(0)}
+  .error-message{color:var(--accent);font-size:13px;margin-top:8px;opacity:0;transition:opacity 0.2s}
+  .error-message.show{opacity:1}
+  .hidden{display:none !important}
+  .panel{width:380px;background:linear-gradient(180deg,var(--panel),#0b0d10);border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(2,6,8,0.7);display:flex;gap:14px;align-items:flex-start}
+  .left{width:62px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(227,59,59,0.18)}
+  .icon-btn{width:46px;height:46px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+  .icon-btn.x{background:#ffe8e8;border-radius:10px;color:var(--accent)}
+  .content{flex:1}
+  .header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .title{font-weight:700;color:#fff;font-size:15px}
+  .subtitle{font-size:11px;color:#9aa6ad}
+  .group{background:var(--glass);padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.03)}
+  .row{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+  label{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .checkbox{width:18px;height:18px;border-radius:4px;border:2px solid rgba(255,255,255,0.06);display:inline-grid;place-items:center;background:transparent}
+  .checkbox.checked{background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-color:transparent}
+  .checkbox svg{width:12px;height:12px;fill:white;opacity:0;transition:opacity 0.2s ease}
+  .checkbox.checked svg{opacity:0.95}
+  .label-text{font-size:13px;color:var(--muted)}
+  .small{font-size:12px;color:#9aa6ad}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);border-radius:2px;margin:10px 0}
+  .fov{display:flex;align-items:center;gap:12px}
+  .fov .swatch{width:38px;height:18px;border-radius:6px;background:var(--accent);box-shadow:0 2px 8px rgba(227,59,59,0.22)}
+  .slider-wrap{display:flex;align-items:center;gap:12px}
+  input[type="range"]{appearance:none;width:100%;height:6px;border-radius:6px;background:#1a1d20;outline:none}
+  input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,0.6)}
+  .pill{display:inline-block;padding:6px 10px;border-radius:8px;background:#0b0f10;color:var(--muted);font-weight:600;border:1px solid rgba(255,255,255,0.02)}
+  .toggle{width:42px;height:24px;border-radius:18px;background:#131516;position:relative;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+  .toggle .dot{width:18px;height:18px;border-radius:50%;background:#111;position:absolute;top:3px;left:3px;transition:all .18s}
+  .toggle.on{background:linear-gradient(90deg,var(--accent),var(--accent-dark));}
+  .toggle.on .dot{left:21px;background:#fff}
+  .footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .version{font-size:12px;color:#9aa6ad}
+  .badge{background:linear-gradient(90deg,#ffd865,#ff8b3d);padding:6px 8px;border-radius:8px;color:#111;font-weight:700;font-size:12px}
+  /* small responsive */
+  @media (max-width:420px){.panel{width:94vw}}
+</style>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-container">
+    <div class="login-logo">U</div>
+    <h1 class="login-title">Painel Uchiha</h1>
+    <p class="login-subtitle">Digite sua key VIP para acessar</p>
+    
+    <form class="login-form" onsubmit="return handleLogin(event)">
+      <div class="input-group">
+        <label class="input-label" for="keyInput">Key de Acesso</label>
+        <input 
+          type="password" 
+          id="keyInput" 
+          class="login-input" 
+          placeholder="Digite sua key VIP..."
+          autocomplete="off"
+        >
+      </div>
+      
+      <button type="submit" class="login-btn">Entrar no Painel</button>
+      
+      <div id="errorMessage" class="error-message">
+        Key inválida! Tente novamente.
+      </div>
+    </form>
+  </div>
+
+  <!-- Main Panel (initially hidden) -->
+  <div id="mainPanel" class="panel hidden" role="application" aria-label="Painel de configurações">
+    <div class="left">
+      <div class="logo">U</div>
+      <div class="icon-btn" title="Config">⚙</div>
+      <div class="icon-btn" title="Armas">🔫</div>
+      <div class="icon-btn x" title="Fechar">✕</div>
+    </div>
+
+    <div class="content">
+      <div class="header">
+        <div>
+          <div class="title">Painel Uchiha • @KN XITS FF <span class="pill" style="margin-left:8px">VIP</span></div>
+          <div class="subtitle">Painel de Ajustes — Interface demo</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small">Assistência</div>
+            <div style="font-weight:600;color:#fff">Aimbot (rótulos genéricos)</div>
+          </div>
+          <div class="pill">Ajustes</div>
+        </div>
+
+        <div class="row">
+          <label onclick="toggleCheckbox(this)">
+            <span class="checkbox" aria-hidden>
+              <svg viewBox="0 0 24 24"><path d="M20.285 6.708l-11.39 11.39-5.18-5.182 1.415-1.414 3.765 3.766 9.974-9.975z"/></svg>
+            </span>
+            <span class="label-text">Aimbot Rage</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label onclick="toggleCheckbox(this)">
+            <span class="checkbox" aria-hidden>
+              <svg viewBox="0 0 24 24"><path d="M20.285 6.708l-11.39 11.39-5.18-5.182 1.415-1.414 3.765 3.766 9.974-9.975z"/></svg>
+            </span>
+            <span class="label-text">Aimbot Legit</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label onclick="toggleCheckbox(this)">
+            <span class="checkbox" aria-hidden>
+              <svg viewBox="0 0 24 24"><path d="M20.285 6.708l-11.39 11.39-5.18-5.182 1.415-1.414 3.765 3.766 9.974-9.975z"/></svg>
+            </span>
+            <span class="label-text">Aim Scope</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label onclick="toggleCheckbox(this)">
+            <span class="checkbox" aria-hidden>
+              <svg viewBox="0 0 24 24"><path d="M20.285 6.708l-11.39 11.39-5.18-5.182 1.415-1.414 3.765 3.766 9.974-9.975z"/></svg>
+            </span>
+            <span class="label-text">Scope Tracking</span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="small">Visão</div>
+            <div style="font-weight:600;color:#fff">FOV e sensibilidade</div>
+          </div>
+          <div class="small">Regular FOV</div>
+       </div>
+
+        <div class="row fov">
+          <div class="swatch" title="Cor do FOV"></div>
+          <div style="flex:1">
+            <div class="slider-wrap">
+              <input id="fovRange" type="range" min="10" max="150" value="74" oninput="updateFov(this.value)">
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px">
+              <div class="small">Valor</div>
+              <div id="fovVal" style="font-weight:700;color:#fff">74</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="row" style="align-items:center">
+          <div class="label-text">Activate Aimbot (genérico)</div>
+          <div class="toggle" id="masterToggle" role="switch" aria-checked="true" onclick="toggleSwitch(this)">
+            <div class="dot"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        <div class="version">v1.0.0</div>
+        <div class="badge">VIP</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Login functionality
+  const VALID_KEY = 'knxitsffvip2025';
+  
+  function handleLogin(event) {
+    event.preventDefault();
+    
+    const keyInput = document.getElementById('keyInput');
+    const errorMessage = document.getElementById('errorMessage');
+    const loginScreen = document.getElementById('loginScreen');
+    const mainPanel = document.getElementById('mainPanel');
+    
+    const enteredKey = keyInput.value.trim();
+    
+    if (enteredKey === VALID_KEY) {
+      // Key válida - mostrar painel
+      loginScreen.classList.add('hidden');
+      mainPanel.classList.remove('hidden');
+      
+      // Limpar campo de input
+      keyInput.value = '';
+      errorMessage.classList.remove('show');
+    } else {
+      // Key inválida - mostrar erro
+      errorMessage.classList.add('show');
+      keyInput.value = '';
+      keyInput.focus();
+      
+      // Remover mensagem de erro após 3 segundos
+      setTimeout(() => {
+        errorMessage.classList.remove('show');
+      }, 3000);
+    }
+    
+    return false;
+  }
+  
+  // Função para voltar ao login (opcional)
+  function logout() {
+    const loginScreen = document.getElementById('loginScreen');
+    const mainPanel = document.getElementById('mainPanel');
+    
+    mainPanel.classList.add('hidden');
+    loginScreen.classList.remove('hidden');
+    
+    // Focar no campo de input
+    document.getElementById('keyInput').focus();
+  }
+
+  // Checkbox toggler
+  function toggleCheckbox(label){
+    const cb = label.querySelector('.checkbox');
+    cb.classList.toggle('checked');
+  }
+  // Slider display
+  function updateFov(v){
+    document.getElementById('fovVal').textContent = v;
+  }
+  // Toggle switch
+  const master = document.getElementById('masterToggle');
+  if (master) {
+    master.classList.add('on');
+    master.querySelector('.dot').style.background = '#fff';
+    master.onclick = function(e){
+      master.classList.toggle('on');
+      master.setAttribute('aria-checked', master.classList.contains('on'));
+    }
+  }
+  
+  // Auto-focus no campo de input quando a página carrega
+  window.addEventListener('load', function() {
+    document.getElementById('keyInput').focus();
+  });
+</script>
+</body>
+</html>
